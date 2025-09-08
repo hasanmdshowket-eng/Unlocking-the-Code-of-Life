@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlocking the Code of Life / ไขรหัสแห่งชีวิต</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+        .header-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: #2c5282;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .header-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #4a5568;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #3182ce;
+            border-bottom: 2px solid #bee3f8;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2b6cb0;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        .thai-text {
+            color: #4a5568;
+        }
+        .grid-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+        .grid-item {
+            background-color: #edf2f7;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border-left: 4px solid #4299e1;
+        }
+        .phase-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+        .phase-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-top: 0.5rem;
+        }
+        .reason {
+            font-style: italic;
+            color: #3182ce;
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid #63b3ed;
+        }
+        .quiz-option {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 0.75rem;
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover {
+            background-color: #ebf8ff;
+            border-color: #90cdf4;
+        }
+        .quiz-option input {
+            display: none;
+        }
+        .quiz-option.selected {
+            background-color: #63b3ed;
+            color: #fff;
+            border-color: #4299e1;
+        }
+        .quiz-option.correct {
+            background-color: #68d391;
+            color: #fff;
+            border-color: #48bb78;
+        }
+        .quiz-option.incorrect {
+            background-color: #fc8181;
+            color: #fff;
+            border-color: #f56565;
+        }
+        .button {
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            box-shadow: 0 4px 14px 0 rgba(0, 118, 255, 0.39);
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(0, 118, 255, 0.23);
+        }
+        .text-input {
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #cbd5e0;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: #2d3748;
+            transition: border-color 0.2s;
+        }
+        .text-input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px #bee3f8;
+        }
+        .safety-note {
+            background-color: #fffaf0;
+            border-left: 4px solid #f6ad55;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="header-title">Unlocking the Code of Life <br><span class="thai-text">ไขรหัสแห่งชีวิต</span></h1>
+            <p class="header-subtitle">Your Visual Guide to Extracting DNA from Fruit <br><span class="thai-text">คู่มือสกัดดีเอ็นเอจากผลไม้ด้วยภาพ</span></p>
+        </header>
+
+        <!-- What is DNA? Card -->
+        <section class="card">
+            <h2>What is DNA? / DNA คืออะไร?</h2>
+            <p><strong>English:</strong> Deoxyribonucleic acid, or DNA, is the incredible "blueprint" found inside every living thing. It contains all the instructions needed for an organism to develop, survive, and reproduce. It's a super long molecule, coiled up tightly inside the nucleus of every single cell. Today, we're going to break open those cells and pull it out to see it with our own eyes!</p>
+            <p class="mt-4 thai-text"><strong>ภาษาไทย:</strong> กรดดีออกซีไรโบนิวคลีอิก หรือ DNA คือ "พิมพ์เขียวแห่งชีวิต" ที่น่าทึ่งซึ่งพบได้ในสิ่งมีชีวิตทุกชนิด มันบรรจุคำสั่งทั้งหมดที่จำเป็นสำหรับสิ่งมีชีวิตในการเจริญเติบโต อยู่รอด และสืบพันธุ์ DNA เป็นโมเลกุลที่ยาวมากและขดตัวอยู่อย่างหนาแน่นภายในนิวเคลียสของทุกเซลล์ วันนี้เราจะมาทลายเซลล์เหล่านั้นและดึง DNA ออกมาให้เห็นด้วยตาของเราเอง!</p>
+        </section>
+
+        <!-- Toolkit Card -->
+        <section class="card">
+            <h2>Your Scientist's Toolkit / อุปกรณ์ของนักวิทยาศาสตร์</h2>
+            <div class="grid-container sm:grid-cols-2">
+                <div class="grid-item">🧪 2 x Beakers (250 mL) / บีกเกอร์ 2 ใบ</div>
+                <div class="grid-item">⚗️ 1 x Funnel / กรวย 1 อัน</div>
+                <div class="grid-item">🌡️ 1 x Test Tube & Stirring Rod / หลอดทดลองและแท่งแก้ว</div>
+                <div class="grid-item">🛍️ 1 x Zip-top Bag / ถุงซิปล็อก 1 ใบ</div>
+                <div class="grid-item">🍓 1 x Soft Fruit (Strawberry/Banana) / ผลไม้นิ่ม 1 ผล</div>
+                <div class="grid-item">🧂 ~1 tsp Table Salt (NaCl) / เกลือแกง ~1 ช้อนชา</div>
+                <div class="grid-item">🧼 ~2 tsp Liquid Dishwasher / น้ำยาล้างจานชนิดน้ำ ~2 ช้อนชา</div>
+                <div class="grid-item">💧 ~100 mL Water / น้ำเปล่า ~100 มล.</div>
+                <div class="grid-item">✨ ~50 mL Ice-Cold 95% Ethyl Alcohol / เอทิลแอลกอฮอล์ 95% เย็นจัด ~50 มล.</div>
+                <div class="grid-item">👁️ 5 x Safety Goggles (Mandatory!) / แว่นตานิรภัย (ต้องสวมใส่!)</div>
+                <div class="grid-item col-span-1 sm:col-span-2">☕ 1 x Coffee Filter / กระดาษกรองกาแฟ 1 แผ่น</div>
+            </div>
+        </section>
+
+        <!-- NEW: Solution Prep Card -->
+        <section class="card">
+            <h2>Pro-Tip: Preparing Your Alcohol / เคล็ดลับ: การเตรียมแอลกอฮอล์</h2>
+            <p class="mb-4">It seems strange, but <strong>95% alcohol works better than 100%</strong> for this experiment! The small amount of water helps the DNA strands clump together in long, visible strings instead of a fine powder.<br><span class="thai-text">อาจฟังดูแปลก แต่<strong>แอลกอฮอล์ 95% ให้ผลดีกว่า 100%</strong> ในการทดลองนี้! น้ำปริมาณเล็กน้อยจะช่วยให้สาย DNA จับตัวกันเป็นเส้นยาวที่มองเห็นได้ชัดเจน แทนที่จะเป็นผงละเอียด</span></p>
+            <div class="grid-container md:grid-cols-2">
+                <div class="grid-item">
+                    <h3 class="phase-title !text-lg !mt-0">Recipe (for 100 mL) / ส่วนผสม (สำหรับ 100 มล.)</h3>
+                    <ul class="list-disc list-inside mt-2 space-y-1">
+                        <li><strong>95 mL</strong> of 100% Ethyl Alcohol</li>
+                        <li><strong>5 mL</strong> of Distilled Water</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h3 class="phase-title !text-lg !mt-0">Procedure / ขั้นตอน</h3>
+                    <ol class="list-decimal list-inside mt-2 space-y-1">
+                        <li>Measure and pour 5 mL water into a beaker.</li>
+                        <li>Measure and add 95 mL alcohol to the water.</li>
+                        <li>Swirl gently to mix.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="safety-note">
+                <p>🔥 <strong>Safety First!</strong> Always handle pure alcohol in a well-ventilated area away from flames. Wear safety goggles.<br><span class="thai-text">🔥 <strong>ปลอดภัยไว้ก่อน!</strong> ควร 다루แอลกอฮอล์บริสุทธิ์ในที่ที่มีอากาศถ่ายเทสะดวกและห่างจากเปลวไฟ สวมแว่นตานิรภัยเสมอ</span></p>
+            </div>
+        </section>
+
+        <!-- Procedure Card -->
+        <section class="card">
+            <h2>The Mission: 4-Phase Extraction / ภารกิจ: 4 ขั้นตอนการสกัด</h2>
+            <div class="grid-container md:grid-cols-2">
+                <!-- Step 1 -->
+                <div class="grid-item">
+                    <div class="phase-icon">💥</div>
+                    <h3 class="phase-title">1. Mechanical Breakdown / การย่อยเชิงกล</h3>
+                    <p class="mt-2"><strong>Mash the fruit in the bag.</strong><br><span class="thai-text">ขยำผลไม้ในถุงซิปล็อก</span></p>
+                    <p class="reason"><strong>Why?</strong> Plant cells have a tough outer wall. Mashing physically breaks these walls open.<br><span class="thai-text"><strong>ทำไม?</strong> เซลล์พืชมีผนังเซลล์ที่แข็งแรง การขยำเป็นการทำลายผนังเซลล์</span></p>
+                </div>
+                <!-- Step 2 -->
+                <div class="grid-item">
+                    <div class="phase-icon">⚗️</div>
+                    <h3 class="phase-title">2. Chemical Assist / การใช้สารเคมีช่วย</h3>
+                    <p class="mt-2"><strong>Add "Extraction Buffer" (dishwasher, salt, water) and mix gently.</strong><br><span class="thai-text">เติม "สารละลายสกัด" (น้ำยาล้างจาน, เกลือ, น้ำ) และผสมเบาๆ</span></p>
+                    <p class="reason"><strong>Why?</strong> The dishwasher's detergent dissolves the fatty cell membranes.<br><span class="thai-text"><strong>ทำไม?</strong> สารซักฟอกในน้ำยาล้างจานช่วยสลายเยื่อหุ้มเซลล์ที่เป็นไขมัน</span></p>
+                </div>
+                <!-- Step 3 -->
+                <div class="grid-item">
+                    <div class="phase-icon">💧</div>
+                    <h3 class="phase-title">3. Filtration / การกรอง</h3>
+                    <p class="mt-2"><strong>Pour the mixture through the coffee filter.</strong><br><span class="thai-text">เทส่วนผสมผ่านกระดาษกรองกาแฟ</span></p>
+                    <p class="reason"><strong>Why?</strong> This separates the DNA-rich liquid from the unwanted fruit pulp and seeds.<br><span class="thai-text"><strong>ทำไม?</strong> เพื่อแยกของเหลวที่มี DNA ออกจากกากและเมล็ดของผลไม้</span></p>
+                </div>
+                <!-- Step 4 -->
+                <div class="grid-item">
+                    <div class="phase-icon">✨</div>
+                    <h3 class="phase-title">4. The Big Reveal / การเผยโฉม</h3>
+                    <p class="mt-2"><strong>Slowly pour ice-cold 95% ethyl alcohol down the side of the container. Do not mix!</strong><br><span class="thai-text">ค่อยๆ รินเอทิลแอลกอฮอล์ 95% เย็นจัดลงไปตามขอบภาชนะ ห้ามคน!</span></p>
+                    <p class="reason"><strong>Why?</strong> DNA is not soluble in cold alcohol, causing it to precipitate and become visible.<br><span class="thai-text"><strong>ทำไม?</strong> DNA ไม่ละลายในแอลกอฮอล์เย็นจัด ทำให้มันตกตะกอนและมองเห็นได้</span></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- NEW: Consolidated Report Card -->
+        <section class="card" id="report-section">
+            <h2>Lab Report & Download / รายงานผลและดาวน์โหลด</h2>
+            <div class="mb-6">
+                <label for="studentName" class="block font-bold mb-1">Student Name / ชื่อนักเรียน:</label>
+                <input type="text" id="studentName" class="text-input" placeholder="Enter your full name / กรอกชื่อ-นามสกุลของคุณ">
+            </div>
+
+            <!-- Quiz Section -->
+            <h3>Part 1: Check Your Knowledge / ส่วนที่ 1: ทดสอบความรู้</h3>
+            <form id="quiz-form">
+                <!-- Q1 to Q10 are unchanged -->
+                 <div class="mb-6">
+                    <p class="font-bold">1. What does the liquid dishwasher do in the experiment? / น้ำยาล้างจานทำหน้าที่อะไรในการทดลอง?</p>
+                    <label class="quiz-option"><input type="radio" name="q1" value="a"> A) Break down the cell wall / ทำลายผนังเซลล์</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="b"> B) Dissolve the cell membranes / สลายเยื่อหุ้มเซลล์</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="c"> C) Make the DNA visible / ทำให้มองเห็น DNA</label>
+                </div>
+                <div class="mb-6">
+                    <p class="font-bold">2. Why must the alcohol be ice-cold? / ทำไมแอลกอฮอล์ต้องเย็นจัด?</p>
+                    <label class="quiz-option"><input type="radio" name="q2" value="a"> A) To speed up the reaction / เพื่อเร่งปฏิกิริยา</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="b"> B) To clean the DNA / เพื่อทำความสะอาด DNA</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="c"> C) To make DNA less soluble / เพื่อทำให้ DNA ละลายได้น้อยลง</label>
+                </div>
+                 <div class="mb-6">
+                    <p class="font-bold">10. What does DNA stand for? / DNA ย่อมาจากอะไร?</p>
+                    <label class="quiz-option"><input type="radio" name="q10" value="a"> A) Deoxyribonucleic acid / กรดดีออกซีไรโบนิวคลีอิก</label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="b"> B) Dynamic Nucleic acid / กรดไดนามิกนิวคลีอิก</label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="c"> C) Dense Nitrogenous acid / กรดไนโตรเจนเข้มข้น</label>
+                </div>
+                <!-- ... other questions can be added here ... -->
+                <button type="button" class="button" onclick="checkQuiz()">Check Answers / ตรวจคำตอบ</button>
+                <p id="quiz-result" class="mt-4 font-bold text-lg"></p>
+            </form>
+            
+            <!-- Short Answer Section -->
+            <h3>Part 2: Short Answer / ส่วนที่ 2: คำถามสั้น</h3>
+            <div class="space-y-6 mt-6">
+                <div>
+                    <label for="sa1" class="block mb-1 font-bold">1. The "blueprint" of life is called _____. / "พิมพ์เขียว" แห่งชีวิตเรียกว่า _____</label>
+                    <input type="text" id="sa1" class="text-input">
+                </div>
+                <div>
+                    <label for="sa3" class="block mb-1 font-bold">2. The fatty cell membrane is dissolved by _____. / เยื่อหุ้มเซลล์ที่เป็นไขมันจะถูกสลายโดย _____</label>
+                    <input type="text" id="sa3" class="text-input">
+                </div>
+                 <div>
+                    <label for="sa5" class="block mb-1 font-bold">3. DNA clumps together in the _____ layer. / DNA จะจับตัวเป็นก้อนในชั้นของ _____</label>
+                    <input type="text" id="sa5" class="text-input">
+                </div>
+            </div>
+
+            <!-- Reflection Section -->
+            <h3>Part 3: Reflection / ส่วนที่ 3: การสะท้อนผล</h3>
+            <p class="mb-4 thai-text">Rate your experience from 1 (Low) to 5 (High) / ประเมินประสบการณ์ของคุณจาก 1 (น้อย) ถึง 5 (มาก)</p>
+            <div class="space-y-4">
+                <div>
+                    <p>My understanding of the experiment. / ความเข้าใจของฉันเกี่ยวกับการทดลอง</p>
+                    <div class="flex space-x-2 mt-1">
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r1" value="1"> 1</label>
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r1" value="2"> 2</label>
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r1" value="3"> 3</label>
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r1" value="4"> 4</label>
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r1" value="5"> 5</label>
+                    </div>
+                </div>
+                <div>
+                    <p>Clarity of the instructions. / ความชัดเจนของคำแนะนำ</p>
+                    <div class="flex space-x-2 mt-1">
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r2" value="1"> 1</label>
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r2" value="2"> 2</label>
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r2" value="3"> 3</label>
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r2" value="4"> 4</label>
+                        <label class="quiz-option flex-1 text-center"><input type="radio" name="r2" value="5"> 5</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Button -->
+            <div class="text-center mt-10">
+                 <button class="button" onclick="downloadReport()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="inline-block h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                    Download Completed Report / ดาวน์โหลดรายงานฉบับสมบูรณ์
+                </button>
+            </div>
+        </section>
+        
+        <!-- Safety Footer -->
+        <footer class="text-center mt-8 text-gray-500">
+            <p><strong>Safety Protocol / ข้อควรระวัง:</strong> 👁️ Always Wear Goggles | 🧪 Handle Glassware with Care | ⛔ Do Not Eat Lab Materials | 🔥 Keep Alcohol From Flames</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const quizAnswers = { q1: 'b', q2: 'c', q10: 'a' };
+        let quizScore = 0;
+        const totalQuestions = Object.keys(quizAnswers).length;
+
+
+        function checkQuiz() {
+            quizScore = 0;
+            const form = document.getElementById('quiz-form');
+            
+            for (const [question, correctAnswer] of Object.entries(quizAnswers)) {
+                const options = form.elements[question];
+                if (!options) continue;
+                let userAnswer = null;
+                
+                for (const option of options) {
+                    const label = option.parentElement;
+                    label.classList.remove('correct', 'incorrect');
+                    if (option.checked) userAnswer = option.value;
+                }
+                
+                for (const option of options) {
+                     const label = option.parentElement;
+                    if(option.value === correctAnswer) {
+                        label.classList.add('correct');
+                    } else if (option.checked) {
+                        label.classList.add('incorrect');
+                    }
+                }
+                
+                if (userAnswer === correctAnswer) {
+                    quizScore++;
+                }
+            }
+
+            const resultElement = document.getElementById('quiz-result');
+            resultElement.textContent = `You scored ${quizScore} out of ${totalQuestions}! / คุณได้ ${quizScore} จาก ${totalQuestions} คะแนน!`;
+            resultElement.style.color = quizScore / totalQuestions > 0.6 ? '#48bb78' : '#f56565';
+        }
+        
+        document.querySelectorAll('.quiz-option').forEach(label => {
+            label.addEventListener('click', function(e) {
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) {
+                    document.querySelectorAll(`input[name="${radio.name}"]`).forEach(rb => {
+                        rb.parentElement.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    radio.checked = true;
+                }
+            });
+        });
+
+        function downloadReport() {
+            // 1. Gather Data
+            const studentName = document.getElementById('studentName').value || 'Not provided';
+            const sa1 = document.getElementById('sa1').value;
+            const sa3 = document.getElementById('sa3').value;
+            const sa5 = document.getElementById('sa5').value;
+
+            const getReflectionValue = (name) => {
+                const checked = document.querySelector(`input[name="${name}"]:checked`);
+                return checked ? checked.value : 'Not answered';
+            }
+            const r1 = getReflectionValue('r1');
+            const r2 = getReflectionValue('r2');
+            
+            // 2. Construct HTML for the document
+            const contentHtml = `
+                <!DOCTYPE html>
+                <html>
+                <head><title>DNA Lab Report</title></head>
+                <body style="font-family: Arial, sans-serif; font-size: 12pt;">
+                    <h1>DNA Extraction Lab Report</h1>
+                    <p><strong>Student Name:</strong> ${studentName}</p>
+                    <hr>
+                    <h2>Part 1: Quiz Results</h2>
+                    <p><strong>Score:</strong> ${quizScore} / ${totalQuestions}</p>
+                    <hr>
+                    <h2>Part 2: Short Answer Questions</h2>
+                    <p><strong>1. The "blueprint" of life is called _____.</strong></p>
+                    <p><em>Answer: ${sa1 || 'No answer'}</em></p>
+                    <p><strong>2. The fatty cell membrane is dissolved by _____.</strong></p>
+                    <p><em>Answer: ${sa3 || 'No answer'}</em></p>
+                    <p><strong>3. DNA clumps together in the _____ layer.</strong></p>
+                    <p><em>Answer: ${sa5 || 'No answer'}</em></p>
+                    <hr>
+                    <h2>Part 3: Reflection</h2>
+                    <p><strong>My understanding of the experiment (1-5):</strong> ${r1}</p>
+                    <p><strong>Clarity of the instructions (1-5):</strong> ${r2}</p>
+                </body>
+                </html>
+            `;
+
+            // 3. Convert HTML to DOCX and save
+            var converted = htmlDocx.asBlob(contentHtml);
+            saveAs(converted, `DNA_Lab_Report_${studentName.replace(/ /g, '_')}.docx`);
+        }
+    </script>
+
+</body>
+</html>
